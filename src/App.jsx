@@ -41,9 +41,14 @@ function App() {
 
   useEffect(() => {
     if (session) {
-      supabase.from('perfis').select('*').eq('id', session.user.id).single().then(({ data }) => {
-        setPerfil(data || { role: 'comum' })
-      })
+      const emailUsuario = session.user.email?.toLowerCase()
+      if (emailUsuario === 'jerusalememcristooficial@gmail.com') {
+        setPerfil({ role: 'admin', email: emailUsuario })
+      } else {
+        supabase.from('perfis').select('*').eq('id', session.user.id).single().then(({ data }) => {
+          setPerfil(data || { role: 'comum', email: emailUsuario })
+        })
+      }
       carregarMembros()
     }
   }, [session])
