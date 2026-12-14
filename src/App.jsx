@@ -272,7 +272,6 @@ function App() {
         }
         if (lista.length === 0) return alert('Nenhuma ficha encontrada.')
 
-        // Agora verifica duplicados e faz upsert lógico
         const { data: atuais } = await supabase.from('membros').select('id, nome')
         const mapaNomes = new Map()
         atuais?.forEach(m => mapaNomes.set(normalizar(m.nome), m.id))
@@ -284,7 +283,6 @@ function App() {
           const chave = normalizar(item.nome)
           const idExistente = mapaNomes.get(chave)
           if (idExistente) {
-            // Atualiza somente campos que vieram preenchidos (não sobrescreve foto ou dados já existentes)
             const dadosAtualizar = {}
             Object.keys(item).forEach(k => {
               if (item[k] !== null && item[k] !== '' && item[k] !== undefined) {
@@ -347,7 +345,6 @@ function App() {
     )
   }
 
-  // Estatísticas para o painel
   const totalMembros = membros.length
   const totalAtivos = membros.filter(m => m.status !== 'Afastada').length
   const totalAfastados = membros.filter(m => m.status === 'Afastada').length
@@ -381,7 +378,6 @@ function App() {
       <main className="main-content">
         {['membros', 'obreiros', 'afastados'].includes(abaAtiva) && (
           <div>
-            {/* PAINEL DE ESTATÍSTICAS */}
             <div className="stats-grid">
               <div className="stat-card total">
                 <span className="stat-label">Total de Cadastros</span>
