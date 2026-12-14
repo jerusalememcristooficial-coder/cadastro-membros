@@ -98,6 +98,21 @@ function App() {
     setSalvando(false)
   }
 
+  const uploadFoto = async (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    setSalvando(true)
+    const fileName = `${Date.now()}.jpg`
+    const { data, error } = await supabase.storage.from('fotos-membros').upload(fileName, file)
+    if (error) alert('Erro ao enviar foto: ' + error.message)
+    else {
+      const { data: urlData } = supabase.storage.from('fotos-membros').getPublicUrl(data.path)
+      setFotoUrl(urlData.publicUrl)
+      setMostrarCamera(false)
+    }
+    setSalvando(false)
+  }
+
   const uploadLogo = async (e) => {
     const file = e.target.files[0]
     if (!file) return
@@ -414,11 +429,25 @@ function App() {
                   {fotoUrl ? <img src={fotoUrl} alt="Foto" className="foto-preview" /> : <div className="foto-placeholder">Sem Foto</div>}
                   <div className="camera-wrapper">
                     {!mostrarCamera ? (
-                      <button type="button" onClick={() => setMostrarCamera(true)}>📷 Abrir Câmera</button>
+                      <>
+                        <button type="button" onClick={() => setMostrarCamera(true)}>📷 Abrir Câmera</button>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          id="uploadFotoInput"
+                          style={{ display: 'none' }}
+                          onChange={uploadFoto}
+                        />
+                        <label htmlFor="uploadFotoInput" className="btn-upload-foto">
+                          📤 Enviar Foto
+                        </label>
+                      </>
                     ) : (
                       <>
                         <WebCamera ref={cameraRef} captureMode="front" />
-                        <button type="button" onClick={tirarFoto} disabled={salvando}>{salvando ? 'Enviando...' : 'Capturar Foto'}</button>
+                        <button type="button" onClick={tirarFoto} disabled={salvando}>
+                          {salvando ? 'Enviando...' : 'Capturar Foto'}
+                        </button>
                       </>
                     )}
                   </div>
