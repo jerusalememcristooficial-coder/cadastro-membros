@@ -271,9 +271,37 @@ function App() {
           }
         }
         if (lista.length === 0) return alert('Nenhuma ficha encontrada.')
-        const { error } = await supabase.from('membros').insert(lista)
-        if (error) alert('Erro ao importar: ' + error.message)
-        else { alert(`${lista.length} membros importados!`); carregarMembros(); setAbaAtiva('membros') }
+
+        // Agora verifica duplicados e faz upsert lógico
+        const { data: atuais } = await supabase.from('membros').select('id, nome')
+        const mapaNomes = new Map()
+        atuais?.forEach(m => mapaNomes.set(normalizar(m.nome), m.id))
+
+        let inseridos = 0
+        let atualizados = 0
+
+        for (const item of lista) {
+          const chave = normalizar(item.nome)
+          const idExistente = mapaNomes.get(chave)
+          if (idExistente) {
+            // Atualiza somente campos que vieram preenchidos (não sobrescreve foto ou dados já existentes)
+            const dadosAtualizar = {}
+            Object.keys(item).forEach(k => {
+              if (item[k] !== null && item[k] !== '' && item[k] !== undefined) {
+                dadosAtualizar[k] = item[k]
+              }
+            })
+            await supabase.from('membros').update(dadosAtualizar).eq('id', idExistente)
+            atualizados++
+          } else {
+            await supabase.from('membros').insert([item])
+            inseridos++
+          }
+        }
+
+        alert(`Importação concluída! ${inseridos} novos membros e ${atualizados} atualizados.`)
+        carregarMembros()
+        setAbaAtiva('membros')
       } catch (err) { alert('Erro: ' + err.message) }
     }
     reader.readAsBinaryString(file)
@@ -319,6 +347,12 @@ function App() {
     )
   }
 
+  // Estatísticas para o painel
+  const totalMembros = membros.length
+  const totalAtivos = membros.filter(m => m.status !== 'Afastada').length
+  const totalAfastados = membros.filter(m => m.status === 'Afastada').length
+  const totalObreiros = membros.filter(m => m.cargo && m.cargo.trim() !== '').length
+
   return (
     <div className="app-layout">
       <aside className="sidebar">
@@ -347,6 +381,26 @@ function App() {
       <main className="main-content">
         {['membros', 'obreiros', 'afastados'].includes(abaAtiva) && (
           <div>
+            {/* PAINEL DE ESTATÍSTICAS */}
+            <div className="stats-grid">
+              <div className="stat-card total">
+                <span className="stat-label">Total de Cadastros</span>
+                <strong className="stat-value">{totalMembros}</strong>
+              </div>
+              <div className="stat-card ativos">
+                <span className="stat-label">Membros Ativos</span>
+                <strong className="stat-value">{totalAtivos}</strong>
+              </div>
+              <div className="stat-card afastados">
+                <span className="stat-label">Afastados</span>
+                <strong className="stat-value">{totalAfastados}</strong>
+              </div>
+              <div className="stat-card obreiros">
+                <span className="stat-label">Obreiros (com Cargo)</span>
+                <strong className="stat-value">{totalObreiros}</strong>
+              </div>
+            </div>
+
             <div className="page-header">
               <h1>
                 {abaAtiva === 'membros' && 'Todos os Membros'}
@@ -358,7 +412,7 @@ function App() {
 
             {abaAtiva === 'membros' && (
               <div className="upload-box">
-                <label style={{ fontWeight: 600, display: 'block', marginBottom: 6, color: '#334155' }}>📂 Importar Planilha Excel</label>
+                <label style={{ fontWeight: 600, display: 'block', marginBottom: 6, color: '#334155' }}>📂 Importar Planilha Excel (Atualiza sem duplicar)</label>
                 <input type="file" accept=".xlsx, .xls" onChange={importarExcel} style={{ background: '#f8fafc', padding: 6 }} />
               </div>
             )}
