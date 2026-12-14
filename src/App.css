@@ -456,42 +456,160 @@ input:focus, select:focus {
   box-shadow: 0 2px 6px rgba(0,0,0,0.02);
 }
 
-/* ================= RESPONSIVO ANDROID ================= */
+/* ================= RESPONSIVO ANDROID CORRIGIDO ================= */
 @media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column !important;
+  }
+
   .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 12px;
-    gap: 10px;
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    top: auto !important;
+    left: auto !important;
   }
-  .sidebar-header { border: none; margin: 0; padding: 0; }
-  .nav-menu { flex-direction: row; flex-wrap: wrap; margin-top: 8px; width: 100%; }
-  .nav-item { width: auto; padding: 8px 12px; font-size: 13px; }
-  .sidebar-footer { border: none; padding: 0; margin-left: auto; display: flex; align-items: center; gap: 10px; }
-  .sidebar-footer .user-email { display: none; }
-  .btn-logout { width: auto; padding: 6px 12px; margin-top: 0; }
 
-  .main-content { margin-left: 0; padding: 16px; width: 100%; }
-  .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-  
-  .members-grid { 
-    grid-template-columns: repeat(2, 1fr); 
-    gap: 12px;
+  .sidebar-header {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
   }
+
+  .sidebar-header h2 {
+    font-size: 13px !important;
+  }
+
+  .sidebar-header img {
+    height: 32px !important;
+    width: 32px !important;
+  }
+
+  .nav-menu {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    margin-top: 0 !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+
+  .nav-item {
+    width: auto !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    gap: 6px !important;
+  }
+
+  .sidebar-footer {
+    border: none !important;
+    padding: 0 !important;
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 11px !important;
+  }
+
+  .sidebar-footer .user-email {
+    display: none !important;
+  }
+
+  .sidebar-footer label {
+    font-size: 11px !important;
+    margin-bottom: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .btn-logout {
+    width: auto !important;
+    padding: 5px 10px !important;
+    margin-top: 0 !important;
+    font-size: 11px !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .page-header {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .page-header h1 {
+    font-size: 18px !important;
+  }
+
+  .page-header button {
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .members-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
   .member-card {
-    padding: 14px 10px;
-    aspect-ratio: 1 / 1.25;
-  }
-  .member-photo {
-    width: 80px;
-    height: 80px;
+    padding: 12px 8px !important;
+    aspect-ratio: auto !important;
+    min-height: 200px !important;
   }
 
-  .row-half { grid-template-columns: 1fr; gap: 10px; }
-  .row-full, .input-group { grid-template-columns: 1fr; gap: 4px; }
-  .header-form { flex-direction: column-reverse; align-items: center; }
+  .member-photo {
+    width: 70px !important;
+    height: 70px !important;
+    font-size: 11px !important;
+  }
+
+  .member-name {
+    font-size: 12px !important;
+    height: 32px !important;
+  }
+
+  .member-meta {
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+
+  .badge {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+  }
+
+  .btn-action {
+    padding: 6px 4px !important;
+    font-size: 11px !important;
+  }
+
+  .row-half {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .row-full, .input-group {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+
+  .header-form {
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+  }
+
+  .upload-box {
+    padding: 12px !important;
+  }
 }
